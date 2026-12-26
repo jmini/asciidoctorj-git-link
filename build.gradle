@@ -32,9 +32,16 @@ test {
 }
 
 dependencies {
-    implementation(libs.asciidoctorj) {
+    // provided by the Asciidoctor running the extension, not published as dependency
+    compileOnly(libs.asciidoctorj) {
         version {
             // range defined in 'gradle.properties', use '-PasciidoctorjVersion=...' to select a version
+            strictly "$asciidoctorjVersion"
+        }
+    }
+
+    testImplementation(libs.asciidoctorj) {
+        version {
             strictly "$asciidoctorjVersion"
         }
     }
