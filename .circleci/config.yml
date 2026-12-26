@@ -6,7 +6,7 @@ version: 2
 jobs:
   default-asciidoctorj-version:
     docker:
-      - image: cimg/openjdk:8.0
+      - image: cimg/openjdk:17.0
 
     steps:
       - checkout
@@ -55,7 +55,7 @@ jobs:
 
   all-asciidoctorj-versions:
     docker:
-      - image: cimg/openjdk:8.0
+      - image: cimg/openjdk:17.0
 
     steps:
       - checkout

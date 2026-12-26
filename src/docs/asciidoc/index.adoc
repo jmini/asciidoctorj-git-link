@@ -242,6 +242,7 @@ If you are using the Eclipse Installer (Oomph) you can use the `{oomph-file}` Fi
 === Build
 
 This project is using gradle.
+Gradle needs Java 17 or newer to run, the library itself is compiled and tested with Java 8 (using a toolchain).
 
 Command to build the sources locally:
 
@@ -265,13 +266,27 @@ The output of this command is an HTML page located at `<git repo root>/build/doc
 
 ==== For project maintainers
 
-`signing.gnupg.keyName` and `signing.gnupg.passphrase` are expected to be set in your local `gradle.properties` file to be able to sign.
-`sonatypeUser` and `sonatypePassword` are expected to be set in order to be able to publish to a distant repository.
+Publication to maven central is using https://jreleaser.org/[jreleaser], following properties are expected to be set (for example in `~/.jreleaser/config.toml` or as environment variables):
+
+* `JRELEASER_MAVENCENTRAL_USERNAME`
+* `JRELEASER_MAVENCENTRAL_PASSWORD`
+* `JRELEASER_GPG_PASSPHRASE`
+* `JRELEASER_GPG_PUBLIC_KEY`
+* `JRELEASER_GPG_SECRET_KEY`
+* `JRELEASER_GITHUB_TOKEN`
+
+Following command can be used to verify that jreleaser is correctly configured:
+
+----
+./gradlew jreleaserConfig
+----
 
 Command to build and publish the result to maven central:
 
 ----
-./gradlew publishToSonatype
+./gradlew clean
+./gradlew publish
+./gradlew jreleaserDeploy
 ----
 
 Command to upload the documentation page on GitHub pages:
