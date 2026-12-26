@@ -1,0 +1,69 @@
+name: CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build-gradle:
+    name: "Build"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v7
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          # Java 8 is the toolchain used to compile and test, Java 17 runs Gradle (the last one is the default)
+          java-version: |
+            8
+            17
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Build with Gradle
+        run: ./gradlew build --console=plain --stacktrace
+      - name: Ensure no uncommitted changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "There are uncommitted changes in working tree after execution of the build"
+            git --no-pager diff
+            git status
+            echo "Please run the build locally and commit changes"
+            exit 1
+          fi
+
+  asciidoctorj-versions:
+    name: "AsciidoctorJ ${{ matrix.asciidoctorj }}"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        asciidoctorj:
+          - '2.5.3'
+          - '2.5.2'
+          - '2.5.1'
+          - '2.5.0'
+          - '2.4.3'
+          - '2.4.2'
+          - '2.4.1'
+          - '2.4.0'
+          - '2.3.0'
+          - '2.2.0'
+          - '2.1.0'
+          - '2.0.0'
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v7
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          # Java 8 is the toolchain used to compile and test, Java 17 runs Gradle (the last one is the default)
+          java-version: |
+            8
+            17
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Check with AsciidoctorJ ${{ matrix.asciidoctorj }}
+        run: ./gradlew check -PasciidoctorjVersion=${{ matrix.asciidoctorj }} --console=plain --stacktrace
