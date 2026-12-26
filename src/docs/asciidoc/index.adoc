@@ -88,7 +88,7 @@ You can use the named form (as in <<lst-all>>) or use them in the correct order.
 The `link-text` argument defines the text of the link. Default value is:
 
 * "edit on GitHub" in the `edit` mode
-* "view on GitHub" in the `view` and `viewdir` mode
+* "view on GitHub" in the `view`, `viewdir` and `browse` mode
 
 ==== Mode
 
@@ -98,7 +98,9 @@ The mode can be:
 * `viewdir`: view a directory.
 * `edit`: edit a file.
 
-When the <<sec-target>> ends with a slash (`/`), the defined mode is ignored and `viewdir` is used.
+Alternatively to `view` or `viewdir` the mode can be set to `browse` to be compatible with some git servers.
+
+When the <<sec-target>> ends with a slash (`/`), the defined mode is ignored and `viewdir` is used (except in the `browse` mode, which is used for files and directories).
 
 The value can be defined as `git-link-mode` attribute in the document.
 
@@ -141,6 +143,21 @@ The trailing slash is not mandatory.
 The value can be defined as `git-server` attribute in the document.
 
 If nothing is specified the default value `https://github.com/` is used.
+
+==== Branch query parameter
+
+The `branch-query-param` is useful when the git server expects the branch to be passed as query parameter instead of being part of the path.
+
+When this is set:
+
+* the branch is not added as path parameter
+* the branch value is added as query parameter value of the configured query parameter (with appropriate url encoding)
+
+Example: if you set it to be `at`, for the `master` branch the link will be:
+
+`http://git.company.com/some-project/some/file.txt?at=master`
+
+The value can be defined as `git-branch-query-param` attribute in the document.
 
 === Additional examples
 

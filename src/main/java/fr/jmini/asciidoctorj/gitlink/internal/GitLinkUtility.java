@@ -10,6 +10,8 @@
  ******************************************************************************/
 package fr.jmini.asciidoctorj.gitlink.internal;
 
+import java.io.UnsupportedEncodingException;
+
 public final class GitLinkUtility {
   private static final String TARGET_CHECKOUT = "target/checkout";
   static final String DEFAULT_EDIT_TEXT = "edit on GitHub";
@@ -21,13 +23,14 @@ public final class GitLinkUtility {
   static final String WARN_FILE_UNKNWON = "git-link: path and asciidoctor docfile are unknown";
   static final String WARN_UNEXPECTED_REPOSITORY = "git-link: unexpected repository, should match the GitHub pattern {user}/{git-repository}, current value: ";
 
-  public static GitLink compute(String target, Object modeInput, Object server, Object repository, Object branch, Object linkText, Object file) {
+  public static GitLink compute(String target, Object modeInput, Object server, Object repository, Object branch, Object branchQueryParam, Object linkText, Object file) {
     GitLink result = new GitLink();
 
     //Mode:
     GitLinkMode mode = null;
     if (target != null && !"self".equals(target)) {
-      if (target.endsWith("/")) {
+      boolean isBrowse = modeInput != null && GitLinkMode.BROWSE.name().equalsIgnoreCase(modeInput.toString());
+      if (target.endsWith("/") && !isBrowse) {
         mode = GitLinkMode.VIEWDIR;
       }
     }
@@ -48,6 +51,17 @@ public final class GitLinkUtility {
       }
     }
 
+    //branch:
+    String branchName;
+    if (branch == null || branch.toString().isEmpty()) {
+      branchName = DEFAULT_BRANCH;
+    }
+    else {
+      branchName = branch.toString();
+    }
+
+    boolean hasBranchQueryParam = branchQueryParam != null && !branchQueryParam.toString().isEmpty();
+
     //text:
     if (linkText == null || linkText.toString().isEmpty()) {
       switch (mode) {
@@ -56,6 +70,7 @@ public final class GitLinkUtility {
           break;
         case VIEW:
         case VIEWDIR:
+        case BROWSE:
           result.setText(DEFAULT_VIEW_TEXT);
           break;
         default:
@@ -113,15 +128,15 @@ public final class GitLinkUtility {
           case VIEWDIR:
             sb.append("tree");
             break;
+          case BROWSE:
+            sb.append("browse");
+            break;
           default:
             throw new IllegalStateException("unexpected mode");
         }
-        sb.append("/");
-        if (branch == null || branch.toString().isEmpty()) {
-          sb.append(DEFAULT_BRANCH);
-        }
-        else {
-          sb.append(branch.toString());
+        if (!hasBranchQueryParam) {
+          sb.append("/");
+          sb.append(branchName);
         }
         int beginIndex;
         if (filePath.startsWith("./")) {
@@ -142,6 +157,17 @@ public final class GitLinkUtility {
           endIndex = filePath.length();
         }
         sb.append(filePath.substring(beginIndex, endIndex));
+        if (hasBranchQueryParam) {
+          sb.append("?");
+          sb.append(branchQueryParam.toString());
+          sb.append("=");
+          try {
+            sb.append(java.net.URLEncoder.encode(branchName, "UTF-8"));
+          }
+          catch (UnsupportedEncodingException e) {
+            result.setWarningLogMessage("Could not encode branch name");
+          }
+        }
         result.setUrl(sb.toString());
       }
     }

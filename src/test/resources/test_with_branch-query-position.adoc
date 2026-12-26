@@ -1,0 +1,1 @@
+Click on git-link:my-file.txt[this link, browse, feature/a-test, projects/work/repository/something, , https://git.example.com, at]!

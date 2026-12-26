@@ -37,8 +37,9 @@ public class GitLinkMacro extends InlineMacroProcessor {
     Object repository = searchAttribute(attributes, "repository", "4", parent, "git-repository");
     Object linkWindow = searchAttribute(attributes, "link-window", "5", parent, null);
     Object server = searchAttribute(attributes, "server", "6", parent, "git-server");
+    Object branchQueryParam = searchAttribute(attributes, "branch-query-param", "7", parent, "git-branch-query-param");
 
-    GitLink link = GitLinkUtility.compute(path, mode, server, repository, branch, linkText, docFile);
+    GitLink link = GitLinkUtility.compute(path, mode, server, repository, branch, branchQueryParam, linkText, docFile);
 
     if (link.getWarningLogMessage() != null) {
       log(new LogRecord(Severity.WARN, link.getWarningLogMessage()));

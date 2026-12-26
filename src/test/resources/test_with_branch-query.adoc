@@ -1,0 +1,7 @@
+:git-server: https://git.example.com
+:git-repository: projects/work/repository/something
+:git-branch: feature/a-test
+:git-link-mode: browse
+:git-branch-query-param: at
+
+Click on git-link:my-file.txt[this link]!
