@@ -7,3 +7,7 @@ plugins {
 }
 
 rootProject.name = 'git-link'
+
+// The example of the documentation, a separate build as the one of a user. Here it uses the extension of this build
+includeBuild('.')
+includeBuild('usage/gradle-example')

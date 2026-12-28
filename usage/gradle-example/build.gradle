@@ -1,20 +1,13 @@
 plugins {
-    id 'org.asciidoctor.jvm.convert' version '3.3.0'
+    id 'org.asciidoctor.jvm.convert' version '4.0.5'
 }
-
-wrapper {
-    gradleVersion = '5.0'
-}
-
-group = 'fr.jmini.example'
-version = '1.0.0-SNAPSHOT'
 
 configurations {
     asciidoctorExtensions
 }
 
 asciidoctorj {
-    version = '2.0.0'
+    version = '3.1.0'
 }
 
 // tag::task[]
@@ -24,8 +17,7 @@ asciidoctor {
     sourceDir = file('docs')
     baseDirFollowsSourceFile()
     outputDir = file('build/generated-docs')
-    attributes = ['project-version'   : "$version",
-                  'source-highlighter': 'coderay',
+    attributes = ['source-highlighter': 'coderay',
                   'imagesdir'         : '',
                   'toc'               : 'left',
                   'icons'             : 'font',
@@ -37,7 +29,10 @@ asciidoctor {
         mavenCentral()
     }
     dependencies {
-        asciidoctorExtensions 'fr.jmini.asciidoctorj:git-link:3.2.1' // <1>
+        asciidoctorExtensions 'fr.jmini.asciidoctorj:git-link:3.3.0' // <1>
     }
 }
 // end::task[]
+
+// Only needed in the repository of the extension, which is built first
+asciidoctor.dependsOn configurations.asciidoctorExtensions

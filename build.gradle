@@ -44,3 +44,8 @@ asciidoctor {
         asciidoctorExtensions project(':')
     }
 }
+
+// Makes the page of the example with the extension built by this project
+tasks.named('check') {
+    dependsOn gradle.includedBuild('gradle-example').task(':asciidoctor')
+}
