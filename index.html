@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Asciidoctor 2.0.16">
+<meta name="generator" content="Asciidoctor 2.0.23">
 <meta name="author" content="Jeremie Bresson">
 <title>git-link&#58;&#91;&#93;</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
@@ -85,10 +85,10 @@ code{font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;font-weight:400;
 ul,ol,dl{line-height:1.6;margin-bottom:1.25em;list-style-position:outside;font-family:inherit}
 ul,ol{margin-left:1.5em}
 ul li ul,ul li ol{margin-left:1.25em;margin-bottom:0}
-ul.square li ul,ul.circle li ul,ul.disc li ul{list-style:inherit}
-ul.square{list-style-type:square}
 ul.circle{list-style-type:circle}
 ul.disc{list-style-type:disc}
+ul.square{list-style-type:square}
+ul.circle ul:not([class]),ul.disc ul:not([class]),ul.square ul:not([class]){list-style:inherit}
 ol li ul,ol li ol{margin-left:1.25em;margin-bottom:0}
 dl dt{margin-bottom:.3125em;font-weight:bold}
 dl dd{margin-bottom:1.25em}
@@ -141,7 +141,7 @@ p a>code:hover{color:rgba(0,0,0,.9)}
 #content::before{content:none}
 #header>h1:first-child{color:rgba(0,0,0,.85);margin-top:2.25rem;margin-bottom:0}
 #header>h1:first-child+#toc{margin-top:8px;border-top:1px solid #dddddf}
-#header>h1:only-child,body.toc2 #header>h1:nth-last-child(2){border-bottom:1px solid #dddddf;padding-bottom:8px}
+#header>h1:only-child{border-bottom:1px solid #dddddf;padding-bottom:8px}
 #header .details{border-bottom:1px solid #dddddf;line-height:1.45;padding-top:.25em;padding-bottom:.25em;padding-left:.25em;color:rgba(0,0,0,.6);display:flex;flex-flow:row wrap}
 #header .details span:first-child{margin-left:-.125em}
 #header .details span.email a{color:rgba(0,0,0,.85)}
@@ -163,6 +163,7 @@ p a>code:hover{color:rgba(0,0,0,.9)}
 #toctitle{color:#7a2518;font-size:1.2em}
 @media screen and (min-width:768px){#toctitle{font-size:1.375em}
 body.toc2{padding-left:15em;padding-right:0}
+body.toc2 #header>h1:nth-last-child(2){border-bottom:1px solid #dddddf;padding-bottom:8px}
 #toc.toc2{margin-top:0!important;background:#f8f8f7;position:fixed;width:15em;left:0;top:0;border-right:1px solid #e7e7e9;border-top-width:0!important;border-bottom-width:0!important;z-index:1000;padding:1.25em 1em;height:100%;overflow:auto}
 #toc.toc2 #toctitle{margin-top:0;margin-bottom:.8rem;font-size:1.2em}
 #toc.toc2>ul{font-size:.9em;margin-bottom:0}
@@ -194,7 +195,8 @@ body.toc2.toc-right{padding-left:0;padding-right:20em}}
 #content h1>a.link:hover,h2>a.link:hover,h3>a.link:hover,#toctitle>a.link:hover,.sidebarblock>.content>.title>a.link:hover,h4>a.link:hover,h5>a.link:hover,h6>a.link:hover{color:#a53221}
 details,.audioblock,.imageblock,.literalblock,.listingblock,.stemblock,.videoblock{margin-bottom:1.25em}
 details{margin-left:1.25rem}
-details>summary{cursor:pointer;display:block;position:relative;line-height:1.6;margin-bottom:.625rem;-webkit-tap-highlight-color:transparent}
+details>summary{cursor:pointer;display:block;position:relative;line-height:1.6;margin-bottom:.625rem;outline:none;-webkit-tap-highlight-color:transparent}
+details>summary::-webkit-details-marker{display:none}
 details>summary::before{content:"";border:solid transparent;border-left:solid;border-width:.3em 0 .3em .5em;position:absolute;top:.5em;left:-1.25rem;transform:translateX(15%)}
 details[open]>summary::before{border:solid transparent;border-top:solid;border-width:.5em .3em 0;transform:translateY(15%)}
 details>summary::after{content:"";width:1.25rem;height:1em;position:absolute;top:.3em;left:-1.25rem}
@@ -208,13 +210,10 @@ table.tableblock.fit-content>caption.title{white-space:nowrap;width:0}
 .admonitionblock>table td.content{padding-left:1.125em;padding-right:1.25em;border-left:1px solid #dddddf;color:rgba(0,0,0,.6);word-wrap:anywhere}
 .admonitionblock>table td.content>:last-child>:last-child{margin-bottom:0}
 .exampleblock>.content{border:1px solid #e6e6e6;margin-bottom:1.25em;padding:1.25em;background:#fff;border-radius:4px}
-.exampleblock>.content>:first-child{margin-top:0}
-.exampleblock>.content>:last-child{margin-bottom:0}
 .sidebarblock{border:1px solid #dbdbd6;margin-bottom:1.25em;padding:1.25em;background:#f3f3f2;border-radius:4px}
-.sidebarblock>:first-child{margin-top:0}
-.sidebarblock>:last-child{margin-bottom:0}
 .sidebarblock>.content>.title{color:#7a2518;margin-top:0;text-align:center}
-.exampleblock>.content>:last-child>:last-child,.exampleblock>.content .olist>ol>li:last-child>:last-child,.exampleblock>.content .ulist>ul>li:last-child>:last-child,.exampleblock>.content .qlist>ol>li:last-child>:last-child,.sidebarblock>.content>:last-child>:last-child,.sidebarblock>.content .olist>ol>li:last-child>:last-child,.sidebarblock>.content .ulist>ul>li:last-child>:last-child,.sidebarblock>.content .qlist>ol>li:last-child>:last-child{margin-bottom:0}
+.exampleblock>.content>:first-child,.sidebarblock>.content>:first-child{margin-top:0}
+.exampleblock>.content>:last-child,.exampleblock>.content>:last-child>:last-child,.exampleblock>.content .olist>ol>li:last-child>:last-child,.exampleblock>.content .ulist>ul>li:last-child>:last-child,.exampleblock>.content .qlist>ol>li:last-child>:last-child,.sidebarblock>.content>:last-child,.sidebarblock>.content>:last-child>:last-child,.sidebarblock>.content .olist>ol>li:last-child>:last-child,.sidebarblock>.content .ulist>ul>li:last-child>:last-child,.sidebarblock>.content .qlist>ol>li:last-child>:last-child{margin-bottom:0}
 .literalblock pre,.listingblock>.content>pre{border-radius:4px;overflow-x:auto;padding:1em;font-size:.8125em}
 @media screen and (min-width:768px){.literalblock pre,.listingblock>.content>pre{font-size:.90625em}}
 @media screen and (min-width:1280px){.literalblock pre,.listingblock>.content>pre{font-size:1em}}
@@ -236,9 +235,8 @@ pre.prettyprint li:not(:first-child) code[data-lang]::before{display:none}
 table.linenotable{border-collapse:separate;border:0;margin-bottom:0;background:none}
 table.linenotable td[class]{color:inherit;vertical-align:top;padding:0;line-height:inherit;white-space:normal}
 table.linenotable td.code{padding-left:.75em}
-table.linenotable td.linenos{border-right:1px solid;opacity:.35;padding-right:.5em}
-pre.pygments .lineno{border-right:1px solid;opacity:.35;display:inline-block;margin-right:.75em}
-pre.pygments .lineno::before{content:"";margin-right:-.125em}
+table.linenotable td.linenos,pre.pygments .linenos{border-right:1px solid;opacity:.35;padding-right:.5em;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
+pre.pygments span.linenos{display:inline-block;margin-right:.75em}
 .quoteblock{margin:0 1em 1.25em 1.5em;display:table}
 .quoteblock:not(.excerpt)>.title{margin-left:-1.5em;margin-bottom:.75em}
 .quoteblock blockquote,.quoteblock p{color:rgba(0,0,0,.85);font-size:1.15rem;line-height:1.75;word-spacing:.1em;letter-spacing:0;font-style:italic;text-align:justify}
@@ -275,7 +273,7 @@ table.frame-none>colgroup+*>:first-child>*,table.frame-sides>colgroup+*>:first-c
 table.frame-none>:last-child>:last-child>*,table.frame-sides>:last-child>:last-child>*{border-bottom-width:0}
 table.frame-none>*>tr>:first-child,table.frame-ends>*>tr>:first-child{border-left-width:0}
 table.frame-none>*>tr>:last-child,table.frame-ends>*>tr>:last-child{border-right-width:0}
-table.stripes-all tr,table.stripes-odd tr:nth-of-type(odd),table.stripes-even tr:nth-of-type(even),table.stripes-hover tr:hover{background:#f8f8f7}
+table.stripes-all>*>tr,table.stripes-odd>*>tr:nth-of-type(odd),table.stripes-even>*>tr:nth-of-type(even),table.stripes-hover>*>tr:hover{background:#f8f8f7}
 th.halign-left,td.halign-left{text-align:left}
 th.halign-right,td.halign-right{text-align:right}
 th.halign-center,td.halign-center{text-align:center}
@@ -291,10 +289,11 @@ ol{margin-left:1.75em}
 ul li ol{margin-left:1.5em}
 dl dd{margin-left:1.125em}
 dl dd:last-child,dl dd:last-child>:last-child{margin-bottom:0}
-ol>li p,ul>li p,ul dd,ol dd,.olist .olist,.ulist .ulist,.ulist .olist,.olist .ulist{margin-bottom:.625em}
+li p,ul dd,ol dd,.olist .olist,.ulist .ulist,.ulist .olist,.olist .ulist{margin-bottom:.625em}
 ul.checklist,ul.none,ol.none,ul.no-bullet,ol.no-bullet,ol.unnumbered,ul.unstyled,ol.unstyled{list-style-type:none}
 ul.no-bullet,ol.no-bullet,ol.unnumbered{margin-left:.625em}
 ul.unstyled,ol.unstyled{margin-left:0}
+li>p:empty:only-child::before{content:"";display:inline-block}
 ul.checklist>li>p:first-child{margin-left:-1em}
 ul.checklist>li>p:first-child>.fa-square-o:first-child,ul.checklist>li>p:first-child>.fa-check-square-o:first-child{width:1.25em;font-size:.8em;position:relative;bottom:.125em}
 ul.checklist>li>p:first-child>input[type=checkbox]:first-child{margin-right:.25em}
@@ -330,15 +329,13 @@ a.image{text-decoration:none;display:inline-block}
 a.image object{pointer-events:none}
 sup.footnote,sup.footnoteref{font-size:.875em;position:static;vertical-align:super}
 sup.footnote a,sup.footnoteref a{text-decoration:none}
-sup.footnote a:active,sup.footnoteref a:active{text-decoration:underline}
+sup.footnote a:active,sup.footnoteref a:active,#footnotes .footnote a:first-of-type:active{text-decoration:underline}
 #footnotes{padding-top:.75em;padding-bottom:.75em;margin-bottom:.625em}
 #footnotes hr{width:20%;min-width:6.25em;margin:-.25em 0 .75em;border-width:1px 0 0}
 #footnotes .footnote{padding:0 .375em 0 .225em;line-height:1.3334;font-size:.875em;margin-left:1.2em;margin-bottom:.2em}
 #footnotes .footnote a:first-of-type{font-weight:bold;text-decoration:none;margin-left:-1.05em}
 #footnotes .footnote:last-of-type{margin-bottom:0}
 #content #footnotes{margin-top:-.625em;margin-bottom:0;padding:.75em 0}
-.gist .file-data>table{border:0;background:#fff;width:100%;margin-bottom:0}
-.gist .file-data>table td.line-data{width:99%}
 div.unbreakable{page-break-inside:avoid}
 .big{font-size:larger}
 .small{font-size:smaller}
@@ -395,7 +392,7 @@ b.conum *{color:inherit!important}
 dt,th.tableblock,td.content,div.footnote{text-rendering:optimizeLegibility}
 h1,h2,p,td.content,span.alt,summary{letter-spacing:-.01em}
 p strong,td.content strong,div.footnote strong{letter-spacing:-.005em}
-p,blockquote,dt,td.content,span.alt,summary{font-size:1.0625rem}
+p,blockquote,dt,td.content,td.hdlist1,span.alt,summary{font-size:1.0625rem}
 p{margin-bottom:1.25rem}
 .sidebarblock p,.sidebarblock dt,.sidebarblock td.content,p.tableblock{font-size:1em}
 .exampleblock>.content{background:#fffef7;border-color:#e0e0dc;box-shadow:0 1px 4px #e0e0dc}
@@ -439,18 +436,18 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <style>
-/* Stylesheet for CodeRay to match GitHub theme | MIT License | http://foundation.zurb.com */
+/*! Stylesheet for CodeRay to loosely match GitHub themes | MIT License */
 pre.CodeRay{background:#f7f7f8}
-.CodeRay .line-numbers{border-right:1px solid currentColor;opacity:.35;padding:0 .5em 0 0}
+.CodeRay .line-numbers{border-right:1px solid;opacity:.35;padding:0 .5em 0 0;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
 .CodeRay span.line-numbers{display:inline-block;margin-right:.75em}
 .CodeRay .line-numbers strong{color:#000}
 table.CodeRay{border-collapse:separate;border:0;margin-bottom:0;background:none}
 table.CodeRay td{vertical-align:top;line-height:inherit}
 table.CodeRay td.line-numbers{text-align:right}
 table.CodeRay td.code{padding:0 0 0 .75em}
-.CodeRay .debug{color:#fff !important;background:#000080 !important}
+.CodeRay .debug{color:#fff!important;background:navy!important}
 .CodeRay .annotation{color:#007}
-.CodeRay .attribute-name{color:#000080}
+.CodeRay .attribute-name{color:navy}
 .CodeRay .attribute-value{color:#700}
 .CodeRay .binary{color:#509}
 .CodeRay .comment{color:#998;font-style:italic}
@@ -459,7 +456,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 .CodeRay .char .delimiter{color:#039}
 .CodeRay .class{color:#458;font-weight:bold}
 .CodeRay .complex{color:#a08}
-.CodeRay .constant,.CodeRay .predefined-constant{color:#008080}
+.CodeRay .constant,.CodeRay .predefined-constant{color:teal}
 .CodeRay .color{color:#099}
 .CodeRay .class-variable{color:#369}
 .CodeRay .decorator{color:#b0b}
@@ -474,7 +471,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 .CodeRay .exception{color:inherit}
 .CodeRay .filename{color:#099}
 .CodeRay .function{color:#900;font-weight:bold}
-.CodeRay .global-variable{color:#008080}
+.CodeRay .global-variable{color:teal}
 .CodeRay .hex{color:#058}
 .CodeRay .integer,.CodeRay .float{color:#099}
 .CodeRay .include{color:#555}
@@ -485,7 +482,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 .CodeRay .inline-delimiter{color:#d14}
 .CodeRay .important{color:#555;font-weight:bold}
 .CodeRay .interpreted{color:#b2b}
-.CodeRay .instance-variable{color:#008080}
+.CodeRay .instance-variable{color:teal}
 .CodeRay .label{color:#970}
 .CodeRay .local-variable{color:#963}
 .CodeRay .octal{color:#40e}
@@ -495,7 +492,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 .CodeRay .directive{font-weight:bold}
 .CodeRay .type{font-weight:bold}
 .CodeRay .predefined-type{color:inherit}
-.CodeRay .reserved,.CodeRay .keyword {color:#000;font-weight:bold}
+.CodeRay .reserved,.CodeRay .keyword{color:#000;font-weight:bold}
 .CodeRay .key{color:#808}
 .CodeRay .key .delimiter{color:#606}
 .CodeRay .key .char{color:#80f}
@@ -515,7 +512,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 .CodeRay .symbol{color:#990073}
 .CodeRay .symbol .content{color:#a60}
 .CodeRay .symbol .delimiter{color:#630}
-.CodeRay .tag{color:#008080}
+.CodeRay .tag{color:teal}
 .CodeRay .tag-special{color:#d70}
 .CodeRay .variable{color:#036}
 .CodeRay .insert{background:#afa}
@@ -533,8 +530,8 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h1>git-link&#58;&#91;&#93;</h1>
 <div class="details">
 <span id="author" class="author">Jeremie Bresson</span><br>
-<span id="revnumber">version 3.2.2,</span>
-<span id="revdate">2021-11-04</span>
+<span id="revnumber">version 3.3.0,</span>
+<span id="revdate">2026-12-28</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -551,6 +548,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <li><a href="#sec-repository">Repository</a></li>
 <li><a href="#link-window">Link window</a></li>
 <li><a href="#sec-server">Server</a></li>
+<li><a href="#branch-query-parameter">Branch query parameter</a></li>
 </ul>
 </li>
 <li><a href="#additional-examples">Additional examples</a></li>
@@ -645,16 +643,16 @@ Do you want to improve this page? Please <a href="https://github.com/jmini/ascii
 <div class="sect2">
 <h3 id="sec-target"><a class="anchor" href="#sec-target"></a>Target argument</h3>
 <div class="paragraph">
-<p>This mandatory parameter defines the path of the ressource (a file or a directory) inside the git repository.</p>
+<p>This mandatory parameter defines the path of the resource (a file or a directory) inside the git repository.</p>
 </div>
 <div class="paragraph">
 <p>One possible value is <code>self</code>.
-In that case the path will be computed using the file location of the document beeing processed (value taken from the asciidoctor <code>docfile</code> attribute).
+In that case the path will be computed using the file location of the document being processed (value taken from the asciidoctor <code>docfile</code> attribute).
 In order to work, the file needs to be on a specific location.</p>
 </div>
 <div class="paragraph">
 <p>The first possibility is to have a document located in a folder containing the <code>&lt;repository-name&gt;</code> value in its name.
-For example, for a file in this repository, this would a valid path:</p>
+For example, for a file in this repository, this would be a valid path:</p>
 </div>
 <div class="literalblock">
 <div class="content">
@@ -670,7 +668,7 @@ For example, for a file in this repository, this would a valid path:</p>
 </div>
 </div>
 <div class="paragraph">
-<p>An other possibility is:</p>
+<p>Another possibility is:</p>
 </div>
 <div class="literalblock">
 <div class="content">
@@ -737,7 +735,7 @@ You can use the named form (as in <a href="#lst-all">Listing 1</a>) or use them 
 <p>"edit on GitHub" in the <code>edit</code> mode</p>
 </li>
 <li>
-<p>"view on GitHub" in the <code>view</code> and <code>viewdir</code> mode</p>
+<p>"view on GitHub" in the <code>view</code>, <code>viewdir</code> and <code>browse</code> mode</p>
 </li>
 </ul>
 </div>
@@ -761,7 +759,10 @@ You can use the named form (as in <a href="#lst-all">Listing 1</a>) or use them 
 </ul>
 </div>
 <div class="paragraph">
-<p>When the <a href="#sec-target">target argument</a> ends with a slash (<code>/</code>), the defined mode is ignored and <code>viewdir</code> is used.</p>
+<p>Alternatively to <code>view</code> or <code>viewdir</code> the mode can be set to <code>browse</code> to be compatible with some git servers.</p>
+</div>
+<div class="paragraph">
+<p>When the <a href="#sec-target">target argument</a> ends with a slash (<code>/</code>), the defined mode is ignored and <code>viewdir</code> is used (except in the <code>browse</code> mode, which is used for files and directories).</p>
 </div>
 <div class="paragraph">
 <p>The value can be defined as <code>git-link-mode</code> attribute in the document.</p>
@@ -791,7 +792,7 @@ For the repository of this project it would be <code>jmini/asciidoctorj-git-link
 <div class="sect3">
 <h4 id="link-window"><a class="anchor" href="#link-window"></a>Link window</h4>
 <div class="paragraph">
-<p>The <code>link-window</code> argument defines where the the link will be openend.
+<p>The <code>link-window</code> argument defines where the link will be opened.
 This is similar to the <code>window</code> attribute of the <code>link</code> macro.</p>
 </div>
 <div class="paragraph">
@@ -827,6 +828,34 @@ Possible values are:</p>
 <p>If nothing is specified the default value <code><a href="https://github.com/" class="bare">https://github.com/</a></code> is used.</p>
 </div>
 </div>
+<div class="sect3">
+<h4 id="branch-query-parameter"><a class="anchor" href="#branch-query-parameter"></a>Branch query parameter</h4>
+<div class="paragraph">
+<p>The <code>branch-query-param</code> is useful when the git server expects the branch to be passed as query parameter instead of being part of the path.</p>
+</div>
+<div class="paragraph">
+<p>When this is set:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the branch is not added as path parameter</p>
+</li>
+<li>
+<p>the branch value is added as query parameter value of the configured query parameter (with appropriate url encoding)</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Example: if you set it to be <code>at</code>, for the <code>master</code> branch the link will be:</p>
+</div>
+<div class="paragraph">
+<p><code><a href="http://git.company.com/some-project/some/file.txt?at=master" class="bare">http://git.company.com/some-project/some/file.txt?at=master</a></code></p>
+</div>
+<div class="paragraph">
+<p>The value can be defined as <code>git-branch-query-param</code> attribute in the document.</p>
+</div>
+</div>
 </div>
 <div class="sect2">
 <h3 id="additional-examples"><a class="anchor" href="#additional-examples"></a>Additional examples</h3>
@@ -852,7 +881,7 @@ Click on the git-link:self[] link.</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>As with any Asciidoctor Macro you can used position attribute instead of named attribute.
+<p>As with any Asciidoctor Macro you can use position attributes instead of named attributes.
 <a href="#lst-twoattr">Listing 3</a> provides an example with two arguments.</p>
 </div>
 <div id="lst-twoattr" class="listingblock">
@@ -944,7 +973,7 @@ Your <code>&lt;build&gt;</code> section could looks like this:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight"><code data-lang="gralde">asciidoctor {
+<pre class="CodeRay highlight"><code data-lang="gradle">asciidoctor {
     configurations 'asciidoctorExtensions'
 
     sourceDir = file('docs')
@@ -986,7 +1015,7 @@ Your <code>&lt;build&gt;</code> section could looks like this:</p>
 <h2 id="asciidoctorj-version"><a class="anchor" href="#asciidoctorj-version"></a>AsciidoctorJ version</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This extension is compatible with <code>org.asciidoctor:asciidoctorj</code> in range <code>[2.0.0, 3.0.0[</code>.</p>
+<p>This extension is compatible with <code>org.asciidoctor:asciidoctorj</code> in range <code>[2.0.0, 4.0.0[</code>.</p>
 </div>
 <div class="paragraph">
 <p>The continuous integration server runs the test suite with different AsciidoctorJ versions within this range.</p>
@@ -994,7 +1023,7 @@ Your <code>&lt;build&gt;</code> section could looks like this:</p>
 <div class="sect2">
 <h3 id="which-version-should-i-use"><a class="anchor" href="#which-version-should-i-use"></a>Which version should I use?</h3>
 <div class="paragraph">
-<p>Older version of this extension are compatible with older version of Asciidoctorj:</p>
+<p>Older versions of this extension are compatible with older versions of Asciidoctorj:</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -1018,6 +1047,10 @@ Your <code>&lt;build&gt;</code> section could looks like this:</p>
 <td class="tableblock halign-center valign-top"><p class="tableblock"><code>2.x.x</code></p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock"><code>3.2.0</code></p></td>
 </tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>3.x.x</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>3.3.0</code></p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1035,9 +1068,13 @@ Your <code>&lt;build&gt;</code> section could looks like this:</p>
 <pre class="CodeRay highlight"><code data-lang="xml"><span class="tag">&lt;dependency&gt;</span>
   <span class="tag">&lt;groupId&gt;</span>fr.jmini.asciidoctorj<span class="tag">&lt;/groupId&gt;</span>
   <span class="tag">&lt;artifactId&gt;</span>git-link<span class="tag">&lt;/artifactId&gt;</span>
-  <span class="tag">&lt;version&gt;</span>3.2.2<span class="tag">&lt;/version&gt;</span>
+  <span class="tag">&lt;version&gt;</span>3.3.0<span class="tag">&lt;/version&gt;</span>
 <span class="tag">&lt;/dependency&gt;</span></code></pre>
 </div>
+</div>
+<div class="paragraph">
+<p>AsciidoctorJ is not a transitive dependency of this library, because the extension runs inside the AsciidoctorJ you already use (for example the one of the Asciidoctor Gradle or Maven plugin).
+If you call AsciidoctorJ from your own Java code, declare <code>org.asciidoctor:asciidoctorj</code> as dependency of your project.</p>
 </div>
 </div>
 </div>
@@ -1053,7 +1090,8 @@ Your <code>&lt;build&gt;</code> section could looks like this:</p>
 <div class="sect2">
 <h3 id="build"><a class="anchor" href="#build"></a>Build</h3>
 <div class="paragraph">
-<p>This project is using gradle.</p>
+<p>This project is using gradle.
+The library is compiled and tested with Java 17 (using a toolchain), and runs on Java 11 or newer.</p>
 </div>
 <div class="paragraph">
 <p>Command to build the sources locally:</p>
@@ -1085,15 +1123,43 @@ Your <code>&lt;build&gt;</code> section could looks like this:</p>
 <div class="sect3">
 <h4 id="for-project-maintainers"><a class="anchor" href="#for-project-maintainers"></a>For project maintainers</h4>
 <div class="paragraph">
-<p><code>signing.gnupg.keyName</code> and <code>signing.gnupg.passphrase</code> are expected to be set in your local <code>gradle.properties</code> file to be able to sign.
-<code>sonatypeUser</code> and <code>sonatypePassword</code> are expected to be set in order to be able to publish to a distant repository.</p>
+<p>Publication to maven central is using <a href="https://jreleaser.org/">jreleaser</a>, following properties are expected to be set (for example in <code>~/.jreleaser/config.toml</code> or as environment variables):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>JRELEASER_MAVENCENTRAL_USERNAME</code></p>
+</li>
+<li>
+<p><code>JRELEASER_MAVENCENTRAL_PASSWORD</code></p>
+</li>
+<li>
+<p><code>JRELEASER_GPG_PASSPHRASE</code></p>
+</li>
+<li>
+<p><code>JRELEASER_GPG_PUBLIC_KEY</code></p>
+</li>
+<li>
+<p><code>JRELEASER_GPG_SECRET_KEY</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Following command can be used to verify that jreleaser is correctly configured:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>./gradlew jreleaserConfig</pre>
+</div>
 </div>
 <div class="paragraph">
 <p>Command to build and publish the result to maven central:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre>./gradlew publishToSonatype</pre>
+<pre>./gradlew clean
+./gradlew publish
+./gradlew jreleaserDeploy</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -1162,8 +1228,8 @@ ssh-add ~/.ssh/id_rsa</pre>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 3.2.2<br>
-Last updated 2021-07-30 15:18:29 +0200
+Version 3.3.0<br>
+Last updated 2026-12-28 12:01:05 +0100
 </div>
 </div>
 </body>
