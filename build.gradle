@@ -1,255 +1,46 @@
 plugins {
-    id 'java'
-    id 'maven-publish'
-    alias(libs.plugins.asciidoctor.convert)
-    alias(libs.plugins.git.publish)
-    alias(libs.plugins.spotless)
-    alias(libs.plugins.jreleaser)
-    alias(libs.plugins.release)
+    id 'buildlogic.java-conventions'
+    id 'buildlogic.java-format-conventions'
+    id 'buildlogic.published-conventions'
+    id 'buildlogic.docs-conventions'
+    id 'buildlogic.release-conventions'
 }
+
+description = 'AsciidoctorJ macro to create links to git repositories'
 
 wrapper {
     gradleVersion = '9.8.2'
-}
-
-group = 'fr.jmini.asciidoctorj'
-
-java {
-    withJavadocJar()
-    withSourcesJar()
-
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(8)
-    }
-}
-
-repositories {
-    mavenCentral()
-}
-
-test {
-    useJUnitPlatform()
 }
 
 dependencies {
     // provided by the Asciidoctor running the extension, not published as dependency
     compileOnly(libs.asciidoctorj) {
         version {
-            // range defined in 'gradle.properties', use '-PasciidoctorjVersion=...' to select a version
-            strictly "$asciidoctorjVersion"
+            // not the version of the tests: the same jar runs with AsciidoctorJ 2 and 3
+            strictly libs.versions.asciidoctorj.get()
         }
     }
 
     testImplementation(libs.asciidoctorj) {
         version {
+            // range defined in 'gradle.properties', use '-PasciidoctorjVersion=...' to select a version
             strictly "$asciidoctorjVersion"
         }
     }
-
-    testImplementation libs.junit.api
-    testImplementation libs.junit.params
-    testImplementation libs.assertj.core
-
-    testRuntimeOnly libs.junit.engine
-    testRuntimeOnly libs.junit.platform.launcher
-}
-
-// staging folder written by 'publish' and read by 'jreleaserDeploy'
-def repositoryPath = 'build/staging-deploy'
-
-publishing {
-    publications {
-        mavenJava(MavenPublication) {
-            pom {
-                name = 'AsciidoctorJ git-link'
-                description = 'AsciidoctorJ macro to create links to git repositories'
-                packaging = 'jar'
-                url = 'https://' + "$githubRepositoryOwner" + '.github.io/' + "$githubRepositoryName" + '/'
-                licenses {
-                    license {
-                        name = 'Eclipse Public License - v 1.0'
-                        url = 'http://www.eclipse.org/legal/epl-v10.html'
-                    }
-                }
-                developers {
-                    developer {
-                        id = 'jmini'
-                        name = 'Jeremie Bresson'
-                        email = 'dev@jmini.fr'
-                    }
-                }
-                scm {
-                    connection = 'scm:git:https://github.com/' + "$githubRepositoryOwner" + '/' + "$githubRepositoryName" + '.git'
-                    developerConnection = 'scm:git:https://github.com/' + "$githubRepositoryOwner" + '/' + "$githubRepositoryName" + '.git'
-                    url = 'https://github.com/' + "$githubRepositoryOwner" + '/' + "$githubRepositoryName" + '/'
-                }
-            }
-            from components.java
-        }
-    }
-    repositories {
-        maven {
-            url = file(repositoryPath)
-        }
-    }
-}
-
-jreleaser {
-    signing {
-        active = 'RELEASE'
-        armored = true
-    }
-    deploy {
-        maven {
-            mavenCentral {
-                jmini {
-                    active = 'RELEASE'
-                    namespace = 'fr.jmini'
-                    url = 'https://central.sonatype.com/api/v1/publisher'
-                    stagingRepository(repositoryPath)
-                    retryDelay = 30
-                    maxRetries = 150
-                }
-            }
-        }
-    }
-    release {
-        github {
-            enabled = true
-            repoOwner = "$githubRepositoryOwner"
-            name = "$githubRepositoryName"
-            tagName = '{{projectVersion}}'
-            overwrite = true
-            skipTag = true
-            releaseNotes {
-                enabled = true
-            }
-            changelog {
-                enabled = false
-            }
-            milestone {
-                close = true
-            }
-            issues {
-                enabled = true
-                comment = 'This issue has been resolved in `{{tagName}}` ([Release Notes]({{releaseNotesUrl}}))'
-                applyMilestone = 'ALWAYS'
-
-                label {
-                    name = 'released'
-                    color = '#FF0000'
-                    description = 'Issue has been released'
-                }
-            }
-        }
-    }
-}
-
-def buildDate() {
-    return new Date().format('yyyy-MM-dd')
-}
-
-configurations {
-    asciidoctorExtensions
-}
-
-asciidoctorj {
-    version = libs.versions.asciidoctorj.get()
 }
 
 asciidoctor {
-    // the documentation is rendered with the extension built by this project
+    // The documentation is rendered with the extension built by this project
     dependsOn 'jar'
-    configurations 'asciidoctorExtensions'
+    inputs.files('README.adoc', 'src/test/resources', fileTree('usage') { include '*/README.adoc' })
     sourceDir = file('src/docs/asciidoc')
-    baseDirFollowsSourceFile()
-    outputDir = file('build/docs/html5')
-    attributes = ['revdate'             : "${buildDate()}",
-                  'project-version'     : "$version",
-                  'last-stable-version' : "$lastVersion",
-                  'asciidoctorj-version': "$asciidoctorjVersion",
-                  'source-highlighter'  : 'coderay',
-                  'imagesdir'           : '',
-                  'toc'                 : 'left',
-                  'icons'               : 'font',
-                  'toclevels'           : '3',
-                  'sectanchors'         : 'true',
-                  'idprefix'            : '',
-                  'idseparator'         : '-',
-                  'docinfo1'            : 'true']
-    repositories {
-        mavenCentral()
+    // The standard look: git-link does not depend on 'site-backend', whose documentation uses git-link
+    outputOptions {
+        backends = ['html5']
     }
+    attributes 'last-stable-version': "$lastVersion", 'asciidoctorj-version': "$asciidoctorjVersion",
+               'icons': 'font', 'sectanchors': 'true', 'source-highlighter': 'coderay', 'docinfo1': 'true'
     dependencies {
         asciidoctorExtensions project(':')
     }
-}
-
-gitPublish {
-    repoUri = 'git@github.com:' + "$githubRepositoryOwner" + '/' + "$githubRepositoryName" + '.git'
-    branch = 'gh-pages'
-
-    contents {
-        from "${file('build/docs/html5')}"
-    }
-
-    preserve {
-        include '.nojekyll'
-        exclude '.DS_Store'
-    }
-
-    commitMessage = "Update the 'gh-pages' branch."
-}
-
-spotless {
-  java {
-    importOrder 'java', 'javax', 'org', 'com', ''
-    removeUnusedImports()
-
-    // available versions are: https://github.com/diffplug/spotless/tree/master/lib-extra/src/main/resources/com/diffplug/spotless/extra/eclipse_jdt_formatter
-    eclipse('4.13.0').configFile('.settings/org.eclipse.jdt.core.prefs')
-  }
-}
-
-release {
-    buildTasks = [
-        'checkLastVersionValue',
-        'clean',
-        'publish',
-        'jreleaserDeploy',
-        'asciidoctor',
-        'gitPublishPush'
-    ]
-    git {
-        requireBranch.set('master')
-    }
-}
-
-tasks.register('checkLastVersionValue') {
-    doLast {
-        if(version.endsWith('SNAPSHOT')) {
-            throw new GradleException("version '$version' ends with SNAPSHOT, this is not a release build!")
-        }
-        if(lastVersion != version) {
-            throw new GradleException("lastVersion '$lastVersion' does not match version '$version', fix it in the 'gradle.properties' file.")
-        }
-    }
-}
-
-def updateLastVersionValueTask = tasks.register('updateLastVersionValue') {
-    doLast {
-        def propertiesFile = file('gradle.properties')
-        def content = propertiesFile.text
-        def newVersion = project.findProperty('release.releaseVersion') ?: version.replace('-SNAPSHOT', '')
-        content = content.replaceAll("lastVersion=[0-9a-z\\.\\-]+", "lastVersion=" + newVersion)
-        propertiesFile.text = content
-    }
-}
-
-tasks.named('unSnapshotVersion') {
-    dependsOn updateLastVersionValueTask
-}
-
-tasks.named('gitPublishCopy') {
-    dependsOn 'asciidoctor'
 }

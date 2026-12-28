@@ -8,7 +8,7 @@ The extension is published on maven central and can be downloaded during the bui
 
 The `fr.jmini.asciidoctorj:git-link` jar can be declared as dependency of the `asciidoctor` task:
 
-[source,gralde]
+[source,gradle]
 ----
 include::build.gradle[tags=task,indent=0]
 ----

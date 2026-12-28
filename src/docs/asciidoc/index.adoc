@@ -39,14 +39,14 @@ include::{srcdir}test/resources/test_with_all-2.adoc[]
 [[sec-target, target argument]]
 === Target argument
 
-This mandatory parameter defines the path of the ressource (a file or a directory) inside the git repository.
+This mandatory parameter defines the path of the resource (a file or a directory) inside the git repository.
 
 One possible value is `self`.
-In that case the path will be computed using the file location of the document beeing processed (value taken from the asciidoctor `docfile` attribute).
+In that case the path will be computed using the file location of the document being processed (value taken from the asciidoctor `docfile` attribute).
 In order to work, the file needs to be on a specific location.
 
 The first possibility is to have a document located in a folder containing the `<repository-name>` value in its name.
-For example, for a file in this repository, this would a valid path:
+For example, for a file in this repository, this would be a valid path:
 
     C:\git\asciidoctorj-git-link\src\docs\asciidoc\index.adoc
 
@@ -54,7 +54,7 @@ The derived path for the link would be
 
     src/docs/asciidoc/index.adoc
 
-An other possibility is:
+Another possibility is:
 
     ~/git/asciidoctorj-git-link_repository/src/docs/asciidoc/index.adoc
 
@@ -123,7 +123,7 @@ The value can be defined as `git-repository` attribute in the document.
 
 ==== Link window
 
-The `link-window` argument defines where the the link will be openend.
+The `link-window` argument defines where the link will be opened.
 This is similar to the `window` attribute of the `link` macro.
 
 The default value is empty (not set).
@@ -176,7 +176,7 @@ include::{srcdir}test/resources/test_empty.adoc[]
 include::{srcdir}test/resources/test_empty.adoc[]
 ====
 
-As with any Asciidoctor Macro you can used position attribute instead of named attribute.
+As with any Asciidoctor Macro you can use position attributes instead of named attributes.
 <<lst-twoattr>> provides an example with two arguments.
 
 [[lst-twoattr, Listing 3]]
@@ -226,7 +226,7 @@ The continuous integration server runs the test suite with different Asciidoctor
 
 === Which version should I use?
 
-Older version of this extension are compatible with older version of Asciidoctorj:
+Older versions of this extension are compatible with older versions of Asciidoctorj:
 
 [cols="2*^"]
 |===
@@ -234,6 +234,7 @@ Older version of this extension are compatible with older version of Asciidoctor
 | `1.5.x` | `3.0.0`
 | `1.6.x` | `3.1.0`
 | `2.x.x` | `3.2.0`
+| `3.x.x` | `3.3.0`
 |===
 
 == Download
@@ -262,7 +263,7 @@ If you are using the Eclipse Installer (Oomph) you can use the `{oomph-file}` Fi
 === Build
 
 This project is using gradle.
-Gradle needs Java 17 or newer to run, the library itself is compiled and tested with Java 8 (using a toolchain).
+The library is compiled and tested with Java 17 (using a toolchain), and runs on Java 11 or newer.
 
 Command to build the sources locally:
 
@@ -293,7 +294,6 @@ Publication to maven central is using https://jreleaser.org/[jreleaser], followi
 * `JRELEASER_GPG_PASSPHRASE`
 * `JRELEASER_GPG_PUBLIC_KEY`
 * `JRELEASER_GPG_SECRET_KEY`
-* `JRELEASER_GITHUB_TOKEN`
 
 Following command can be used to verify that jreleaser is correctly configured:
 

@@ -1,0 +1,76 @@
+// The root project: the site made from 'docs/', and its publication on the branch 'gh-pages'.
+// The project adds the attribute 'site-title', and the files which are included in the pages as inputs of 'asciidoctor'
+plugins {
+    id 'org.asciidoctor.jvm.convert'
+    id 'org.ajoberstar.git-publish'
+}
+
+def libs = versionCatalogs.named('libs')
+
+configurations {
+    asciidoctorExtensions
+}
+
+asciidoctorj {
+    version = libs.findVersion('asciidoctorj').map { it.requiredVersion }.orElseGet { asciidoctorjVersion }
+    modules {
+        diagram.use()
+        diagram.version libs.findVersion('asciidoctorDiagram').get().requiredVersion
+    }
+    fatalWarnings(~/include file not found/, ~/tag .* not found/, ~/possible invalid reference/, ~/Failed to generate image/)
+}
+
+asciidoctor {
+    configurations 'asciidoctorExtensions'
+    sourceDir = file('docs')
+    baseDirFollowsSourceFile()
+    outputDir = file('build/docs/html5')
+    // The look: https://github.com/jmini/asciidoctorj-site-backend
+    outputOptions {
+        backends 'jmini-html'
+    }
+    attributes = ['revdate'               : new Date().format('yyyy-MM-dd'),
+                  'project-version'       : "$version",
+                  'artifacts-version-mvn' : "$lastVersion",
+                  'gh-repo-owner'         : "$githubRepositoryOwner",
+                  'gh-repo-name'          : "$githubRepositoryName",
+                  'imagesdir'             : '',
+                  'toc'                   : 'left',
+                  'toclevels'             : '3',
+                  'idprefix'              : '',
+                  'idseparator'           : '-',
+                  'site-nav'              : '_nav.adoc',
+                  'llms-full-pages'       : '!Project']
+    repositories {
+        mavenCentral()
+        // Until the first release of the backend
+        mavenLocal {
+            content { includeModule 'fr.jmini.asciidoctorj', 'site-backend' }
+        }
+    }
+    dependencies {
+        // Not in the catalog of the extension or of the backend itself
+        libs.findLibrary('asciidoctorj-git-link').ifPresent { asciidoctorExtensions(it) { transitive = false } }
+        asciidoctorExtensions libs.findLibrary('asciidoctorj-diagram-plantuml').get()
+        libs.findLibrary('asciidoctorj-site-backend').ifPresent { asciidoctorExtensions it }
+    }
+}
+
+gitPublish {
+    repoUri = 'git@github.com:' + "$githubRepositoryOwner" + '/' + "$githubRepositoryName" + '.git'
+    branch = 'gh-pages'
+
+    contents {
+        from "${file('build/docs/html5')}"
+    }
+
+    preserve {
+        include '.nojekyll'
+    }
+
+    commitMessage = "Update the 'gh-pages' branch."
+}
+
+tasks.named('gitPublishCopy') {
+    dependsOn asciidoctor
+}

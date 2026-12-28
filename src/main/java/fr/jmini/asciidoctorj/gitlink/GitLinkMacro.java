@@ -14,6 +14,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import org.asciidoctor.ast.ContentNode;
+import org.asciidoctor.ast.StructuralNode;
 import org.asciidoctor.extension.InlineMacroProcessor;
 import org.asciidoctor.log.LogRecord;
 import org.asciidoctor.log.Severity;
@@ -25,6 +26,14 @@ public class GitLinkMacro extends InlineMacroProcessor {
 
   public GitLinkMacro(String macroName, Map<String, Object> config) {
     super(macroName, config);
+  }
+
+  /**
+   * Called by AsciidoctorJ 3, which searches exactly these types: do not change them. AsciidoctorJ 2 calls the other
+   * method.
+   */
+  public ContentNode process(StructuralNode parent, String path, Map<String, Object> attributes) {
+    return (ContentNode) process((ContentNode) parent, path, attributes);
   }
 
   @Override

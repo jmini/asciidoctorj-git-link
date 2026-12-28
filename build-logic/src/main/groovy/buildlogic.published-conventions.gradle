@@ -1,0 +1,53 @@
+// A module on Maven Central. It gives its 'description'
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+java {
+    withJavadocJar()
+    withSourcesJar()
+}
+
+publishing {
+    repositories {
+        maven {
+            name = 'staging'
+            // Signed and uploaded by 'jreleaserDeploy', see 'buildlogic.release-conventions'
+            url = isolated.rootProject.projectDirectory.dir('build/staging-deploy')
+        }
+    }
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            pom {
+                name = project.name
+                description = provider { project.description }
+                packaging = 'jar'
+                url = "https://${githubRepositoryOwner}.github.io/${githubRepositoryName}/"
+                licenses {
+                    license {
+                        name = pomLicenseName
+                        url = pomLicenseUrl
+                    }
+                }
+                developers {
+                    developer {
+                        id = 'jmini'
+                        url = "https://github.com/orgs/${githubRepositoryOwner}/people"
+                    }
+                }
+                scm {
+                    connection = "scm:git:https://github.com/${githubRepositoryOwner}/${githubRepositoryName}.git"
+                    developerConnection = "scm:git:https://github.com/${githubRepositoryOwner}/${githubRepositoryName}.git"
+                    url = "https://github.com/${githubRepositoryOwner}/${githubRepositoryName}/"
+                }
+            }
+        }
+    }
+}
+
+// The tasks run in parallel: the order of 'buildTasks' in the release is not enough
+tasks.withType(PublishToMavenRepository).configureEach {
+    mustRunAfter ':checkLastVersionValue', ':clean'
+}

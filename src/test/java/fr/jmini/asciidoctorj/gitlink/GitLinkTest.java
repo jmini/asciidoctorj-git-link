@@ -22,6 +22,7 @@ import java.util.List;
 
 import org.asciidoctor.Asciidoctor;
 import org.asciidoctor.Asciidoctor.Factory;
+import org.asciidoctor.Options;
 import org.asciidoctor.log.LogRecord;
 import org.asciidoctor.log.Severity;
 import org.junit.jupiter.api.Test;
@@ -77,12 +78,31 @@ class GitLinkTest {
 
     HashMap<String, Object> attributes = new java.util.HashMap<String, Object>();
     attributes.put("docfile", "C:/git/asciidoctorj-git-link/src/test/resources/" + fileName + ".adoc");
-    HashMap<String, Object> options = new java.util.HashMap<String, Object>();
-    options.put("attributes", attributes);
+    Options options = createOptions();
+    options.setAttributes(attributes);
     String html = asciidoctor.convert(content, options);
 
     assertThat(html).isEqualTo(expected);
 
     return logHandler.getLogs();
+  }
+
+  /**
+   * Creates the options with any version of AsciidoctorJ: the constructor is not public since the version 3, and
+   * 'builder()' is new in the version 2.5.
+   */
+  private static Options createOptions() {
+    try {
+      try {
+        Object builder = Options.class.getMethod("builder").invoke(null);
+        return (Options) builder.getClass().getMethod("build").invoke(builder);
+      }
+      catch (NoSuchMethodException e) {
+        return Options.class.getConstructor().newInstance();
+      }
+    }
+    catch (ReflectiveOperationException e) {
+      throw new IllegalStateException("Could not create the options", e);
+    }
   }
 }
