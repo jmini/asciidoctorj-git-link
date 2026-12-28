@@ -1,8 +1,13 @@
 pluginManagement {
-    includeBuild('build-logic')
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
 }
 
 plugins {
+    // Loads the jar with all the plugins 'fr.jmini.gradle.*', no version is needed in the 'build.gradle' files
+    id 'fr.jmini.gradle.java-conventions' version '1.0.0' apply false
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 

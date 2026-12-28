@@ -1,9 +1,9 @@
 plugins {
-    id 'buildlogic.java-conventions'
-    id 'buildlogic.java-format-conventions'
-    id 'buildlogic.published-conventions'
-    id 'buildlogic.docs-conventions'
-    id 'buildlogic.release-conventions'
+    id 'fr.jmini.gradle.java-conventions'
+    id 'fr.jmini.gradle.java-format-conventions'
+    id 'fr.jmini.gradle.published-conventions'
+    id 'fr.jmini.gradle.docs-conventions'
+    id 'fr.jmini.gradle.release-conventions'
 }
 
 description = 'AsciidoctorJ macro to create links to git repositories'
